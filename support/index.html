@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support – HelGo</title>
-<meta name="description" content="Hjälp med HelGo: köp och återställning av Pro, ny telefon, hur planen räknas och hur du når oss.">
-<link rel="canonical" href="https://helgoapp.se/support/">
-<meta name="theme-color" content="#F6F6F0">
+<title>Support – Lovday</title>
+<meta name="description" content="Hjälp med Lovday: köp och återställning av Pro, ny telefon, hur planen räknas och hur du når oss.">
+<link rel="canonical" href="https://lovday.se/support/">
+<meta name="theme-color" content="#F6F4F0">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="../img/appicon-1024.png" sizes="any" type="image/png">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <style>
 :root{
-  /* Hämtade ur appens designunderlag: docs/Designunderlag-Helggo.se.md */
-  --paper:#F6F6F0; --surface:#FFFFFF;
-  --ink:#183C34; --text:#233D36; --muted:#5A6960;
-  --primary:#214F41; --on-primary:#FFFFFF;
-  --muted-on-primary:#CAD7C9; --line-on-primary:#4B6E5F;
-  --soft:#E6EEE5; --selected:#F0F3E9; --suggest:#E3EFCF; --accent:#E7EDBB;
-  --line:#E1E5DC;
-  --holiday:#A34C3C; --holiday-soft:#FBE4DF; --weekend:#E7E8E6;
-  --logo-green:#234F40; --logo-lime:#E3E9B0; --logo-muted:#5D7D62;
+  /* Lovday: petrol och aprikos. Samma värden som appen, src/theme/tokens.ts
+     och src/theme/brand.json i repot almirbabovic-bit/helggo. */
+  --paper:#F6F4F0; --surface:#FFFFFF;
+  --ink:#10303A; --text:#183A44; --muted:#475A60;
+  --primary:#0F4C5C; --on-primary:#FFFFFF;
+  --muted-on-primary:#BFD9DE; --line-on-primary:#2E6B7A;
+  --soft:#E3F0F2; --selected:#EAF4F5; --accent:#F9CBA8;
+  --line:#E2E0DA;
+  /* Kalenderns färger, samma i appen: semester blå, föräldradagar honung, röda dagar karmin. */
+  --vacation:#2B5797; --vacation-soft:#DCE7F6;
+  --parental:#7A5200; --parental-soft:#FCEFC6;
+  --holiday:#B0363C; --holiday-soft:#FCE3E5; --weekend:#EBEAE5;
+  --brand:#0F4C5C; --focus:#2E6B7A;
   --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px;
   --gut:24px;
 }
@@ -36,7 +41,7 @@ h1,h2,h3{color:var(--ink); font-weight:600; letter-spacing:-0.0375em; margin:0}
 p{margin:0}
 img{max-width:100%; height:auto; display:block}
 a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--logo-muted); outline-offset:3px; border-radius:6px}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
 
 .wrap{width:100%; max-width:1120px; margin-inline:auto; padding-inline:var(--gut)}
 .skip{position:absolute; left:-9999px; top:0; background:var(--primary); color:#fff;
@@ -47,7 +52,7 @@ a{color:var(--ink)}
 .site-head{display:flex; align-items:center; justify-content:space-between; gap:16px;
   padding-block:20px; flex-wrap:wrap}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none;
-  min-height:44px; color:var(--logo-green)}
+  min-height:44px; color:var(--brand)}
 .brand .mark{width:34px; height:34px; flex:none; border-radius:9px}
 .brand .word{font-size:23px; font-weight:700; letter-spacing:-0.04em}
 .site-nav{display:flex; align-items:center; gap:4px}
@@ -104,28 +109,31 @@ details p{padding-bottom:16px}
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
-  <symbol id="helgo-mark" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="#234F40"/>
-    <g fill="#5D7D62">
-      <rect x="96.0" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="425.1" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="644.6" width="173.7" height="173.7" rx="45.7"/>
+  <defs>
+    <linearGradient id="lv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17687A"/><stop offset="1" stop-color="#0A3A47"/></linearGradient>
+    <radialGradient id="lv-sheen" cx="0.28" cy="0.12" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lv-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6DBF5"/><stop offset="1" stop-color="#8FB1DE"/></linearGradient>
+    <linearGradient id="lv-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDF92"/><stop offset="1" stop-color="#EDB948"/></linearGradient>
+    <linearGradient id="lv-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EEE4"/></linearGradient>
+    <clipPath id="lv-left"><circle cx="402" cy="512" r="212"/></clipPath>
+    <filter id="lv-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="30"/><feOffset dy="26" result="b"/><feFlood flood-color="#03161C" flood-opacity="0.45"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="lovday-mark" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="url(#lv-bg)"/>
+    <rect width="1024" height="1024" fill="url(#lv-sheen)"/>
+    <g filter="url(#lv-shadow)">
+      <circle cx="622" cy="512" r="212" fill="url(#lv-honey)"/>
+      <circle cx="402" cy="512" r="212" fill="url(#lv-blue)"/>
+      <circle cx="622" cy="512" r="212" fill="url(#lv-lens)" clip-path="url(#lv-left)"/>
     </g>
-    <rect x="315.4" y="425.1" width="612.6" height="173.7" rx="64.0" fill="#E3E9B0"/>
   </symbol>
 </svg>
 
 <div class="wrap">
   <header class="site-head">
     <a class="brand" href="../">
-      <svg class="mark" aria-hidden="true" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" aria-hidden="true" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </a>
     <nav class="site-nav" aria-label="Sidnavigering">
       <a href="../support/" aria-current="page">Support</a>
@@ -136,14 +144,14 @@ details p{padding-bottom:16px}
 
 <main id="main" class="wrap doc">
   <h1>Support</h1>
-  <p class="lede">Hjälp med HelGo för iPhone.</p>
+  <p class="lede">Hjälp med Lovday för iPhone.</p>
 
   <section class="contact" aria-labelledby="kontakt">
     <h2 id="kontakt">Kontakta oss</h2>
-    <p>Mejla <a href="mailto:support@helgoapp.se">support@helgoapp.se</a>. Vi svarar vanligtvis inom två arbetsdagar. Berätta gärna vilken iPhone och iOS-version du har, och vad du gjorde när problemet uppstod. Skicka inte din lön eller annat känsligt i mejlet.</p>
+    <p>Mejla <a href="mailto:support@lovday.se">support@lovday.se</a>. Vi svarar vanligtvis inom två arbetsdagar. Berätta gärna vilken iPhone och iOS-version du har, och vad du gjorde när problemet uppstod. Skicka inte din lön eller annat känsligt i mejlet.</p>
   </section>
 
-  <h2>HelGo Pro</h2>
+  <h2>Lovday Pro</h2>
   <details><summary>Vad ingår i Pro?</summary>
     <p>Föräldradagar i planen, barnen och dagar som brinner inne, vad föräldradagarna kostar i lön, skollov för din kommun, studiedagar och stängda dagar, fler planeringsår, fler strategier samt kalender och påminnelser. Semesterplanen för ett år är alltid gratis.</p></details>
   <details><summary>Är Pro en prenumeration?</summary>
@@ -151,15 +159,15 @@ details p{padding-bottom:16px}
   <details><summary>Jag har köpt Pro men det syns inte</summary>
     <p>Öppna <strong>Inställningar → Köp och återställning</strong> och tryck på <strong>Återställ köp</strong>. Se till att du är inloggad i App Store med samma Apple-konto som när du köpte och att telefonen är ansluten till internet.</p></details>
   <details><summary>Kan familjen använda mitt köp?</summary>
-    <p>Ja, via Familjedelning. Familjemedlemmarna öppnar HelGo och trycker på <strong>Återställ köp</strong>.</p></details>
+    <p>Ja, via Familjedelning. Familjemedlemmarna öppnar Lovday och trycker på <strong>Återställ köp</strong>.</p></details>
   <details><summary>Hur får jag pengarna tillbaka?</summary>
     <p>Återbetalningar hanteras av Apple. Begär den på <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Efter en återbetalning försvinner Pro från appen.</p></details>
 
   <h2>Planen</h2>
-  <details><summary>Hur räknar HelGo?</summary>
-    <p>HelGo går igenom året dag för dag. Helger, röda dagar och dina lediga arbetsdagar är redan lediga. Appen letar upp de arbetsdagar där en semesterdag ger flest lediga dagar i rad och fördelar dina dagar efter det du valt under <strong>Vad är viktigast</strong>. Tryck på <strong>Så räknar vi</strong> på startsidan för detaljer.</p></details>
+  <details><summary>Hur räknar Lovday?</summary>
+    <p>Lovday går igenom året dag för dag. Helger, röda dagar och dina lediga arbetsdagar är redan lediga. Appen letar upp de arbetsdagar där en semesterdag ger flest lediga dagar i rad och fördelar dina dagar efter det du valt under <strong>Vad är viktigast</strong>. Tryck på <strong>Så räknar vi</strong> på startsidan för detaljer.</p></details>
   <details><summary>Stämmer reglerna för min arbetsplats?</summary>
-    <p>Ställ in arbetsplats, aftnar och arbetsdagar under Inställningar, så räknar planen som du jobbar. HelGo är ett planeringsstöd. Ditt kollektivavtal, din arbetsgivare och Försäkringskassan avgör vad som gäller för dig.</p></details>
+    <p>Ställ in arbetsplats, aftnar och arbetsdagar under Inställningar, så räknar planen som du jobbar. Lovday är ett planeringsstöd. Ditt kollektivavtal, din arbetsgivare och Försäkringskassan avgör vad som gäller för dig.</p></details>
   <details><summary>Skollovet stämmer inte för vår skola</summary>
     <p>Lovdatum följer kommunens grundskolor. Friskolor och studiedagar kan skilja sig. Välj <strong>Annan kommun</strong> under Skollov och ange lovveckorna själv, och lägg in studiedagar under <strong>Viktiga datum</strong>.</p></details>
 
@@ -167,21 +175,21 @@ details p{padding-bottom:16px}
   <details><summary>Jag har fått en ny telefon</summary>
     <p>Återskapar du den nya iPhonen från en iCloud-säkerhetskopia finns planen kvar. Annars: välj <strong>Inställningar → Säkerhetskopia → Exportera plan</strong> på den gamla telefonen, och <strong>Importera plan</strong> på den nya. Tryck sedan på <strong>Återställ köp</strong> om du har Pro. Lönen följer inte med i filen.</p></details>
   <details><summary>Var sparas mina uppgifter?</summary>
-    <p>Bara i din telefon. HelGo har inga konton och skickar inte din plan någonstans. Läs <a href="../integritet/">integritetspolicyn</a>.</p></details>
+    <p>Bara i din telefon. Lovday har inga konton och skickar inte din plan någonstans. Läs <a href="../integritet/">integritetspolicyn</a>.</p></details>
   <details><summary>Hur raderar jag allt?</summary>
     <p>Välj <strong>Inställningar → Rensa allt och börja om</strong>, eller ta bort appen. Ett köpt Pro finns kvar hos Apple och kan återställas.</p></details>
-  <details><summary>Finns HelGo för Android?</summary>
-    <p>Inte än. HelGo finns för iPhone.</p></details>
+  <details><summary>Finns Lovday för Android?</summary>
+    <p>Inte än. Lovday finns för iPhone.</p></details>
 </main>
 
 <div class="wrap">
   <footer class="site-foot">
     <span class="brand" aria-hidden="true">
-      <svg class="mark" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </span>
     <nav aria-label="Sidfot"><a href="../">Start</a><a href="../support/">Support</a><a href="../integritet/">Integritet</a></nav>
-    <p>© 2026 HelGo</p>
+    <p>© 2026 Lovday</p>
   </footer>
 </div>
 </body>

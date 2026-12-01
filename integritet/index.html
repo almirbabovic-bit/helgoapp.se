@@ -3,24 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Integritetspolicy – HelGo</title>
-<meta name="description" content="Så hanterar HelGo dina uppgifter: allt sparas i telefonen, inga konton, och bara anonyma kraschrapporter lämnar appen.">
-<link rel="canonical" href="https://helgoapp.se/integritet/">
-<meta name="theme-color" content="#F6F6F0">
+<title>Integritetspolicy – Lovday</title>
+<meta name="description" content="Så hanterar Lovday dina uppgifter: allt sparas i telefonen, inga konton, och bara anonyma kraschrapporter lämnar appen.">
+<link rel="canonical" href="https://lovday.se/integritet/">
+<meta name="theme-color" content="#F6F4F0">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="../img/appicon-1024.png" sizes="any" type="image/png">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <style>
 :root{
-  /* Hämtade ur appens designunderlag: docs/Designunderlag-Helggo.se.md */
-  --paper:#F6F6F0; --surface:#FFFFFF;
-  --ink:#183C34; --text:#233D36; --muted:#5A6960;
-  --primary:#214F41; --on-primary:#FFFFFF;
-  --muted-on-primary:#CAD7C9; --line-on-primary:#4B6E5F;
-  --soft:#E6EEE5; --selected:#F0F3E9; --suggest:#E3EFCF; --accent:#E7EDBB;
-  --line:#E1E5DC;
-  --holiday:#A34C3C; --holiday-soft:#FBE4DF; --weekend:#E7E8E6;
-  --logo-green:#234F40; --logo-lime:#E3E9B0; --logo-muted:#5D7D62;
+  /* Lovday: petrol och aprikos. Samma värden som appen, src/theme/tokens.ts
+     och src/theme/brand.json i repot almirbabovic-bit/helggo. */
+  --paper:#F6F4F0; --surface:#FFFFFF;
+  --ink:#10303A; --text:#183A44; --muted:#475A60;
+  --primary:#0F4C5C; --on-primary:#FFFFFF;
+  --muted-on-primary:#BFD9DE; --line-on-primary:#2E6B7A;
+  --soft:#E3F0F2; --selected:#EAF4F5; --accent:#F9CBA8;
+  --line:#E2E0DA;
+  /* Kalenderns färger, samma i appen: semester blå, föräldradagar honung, röda dagar karmin. */
+  --vacation:#2B5797; --vacation-soft:#DCE7F6;
+  --parental:#7A5200; --parental-soft:#FCEFC6;
+  --holiday:#B0363C; --holiday-soft:#FCE3E5; --weekend:#EBEAE5;
+  --brand:#0F4C5C; --focus:#2E6B7A;
   --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px;
   --gut:24px;
 }
@@ -36,7 +41,7 @@ h1,h2,h3{color:var(--ink); font-weight:600; letter-spacing:-0.0375em; margin:0}
 p{margin:0}
 img{max-width:100%; height:auto; display:block}
 a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--logo-muted); outline-offset:3px; border-radius:6px}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
 
 .wrap{width:100%; max-width:1120px; margin-inline:auto; padding-inline:var(--gut)}
 .skip{position:absolute; left:-9999px; top:0; background:var(--primary); color:#fff;
@@ -47,7 +52,7 @@ a{color:var(--ink)}
 .site-head{display:flex; align-items:center; justify-content:space-between; gap:16px;
   padding-block:20px; flex-wrap:wrap}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none;
-  min-height:44px; color:var(--logo-green)}
+  min-height:44px; color:var(--brand)}
 .brand .mark{width:34px; height:34px; flex:none; border-radius:9px}
 .brand .word{font-size:23px; font-weight:700; letter-spacing:-0.04em}
 .site-nav{display:flex; align-items:center; gap:4px}
@@ -104,28 +109,31 @@ details p{padding-bottom:16px}
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
-  <symbol id="helgo-mark" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="#234F40"/>
-    <g fill="#5D7D62">
-      <rect x="96.0" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="425.1" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="644.6" width="173.7" height="173.7" rx="45.7"/>
+  <defs>
+    <linearGradient id="lv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17687A"/><stop offset="1" stop-color="#0A3A47"/></linearGradient>
+    <radialGradient id="lv-sheen" cx="0.28" cy="0.12" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lv-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6DBF5"/><stop offset="1" stop-color="#8FB1DE"/></linearGradient>
+    <linearGradient id="lv-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDF92"/><stop offset="1" stop-color="#EDB948"/></linearGradient>
+    <linearGradient id="lv-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EEE4"/></linearGradient>
+    <clipPath id="lv-left"><circle cx="402" cy="512" r="212"/></clipPath>
+    <filter id="lv-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="30"/><feOffset dy="26" result="b"/><feFlood flood-color="#03161C" flood-opacity="0.45"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="lovday-mark" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="url(#lv-bg)"/>
+    <rect width="1024" height="1024" fill="url(#lv-sheen)"/>
+    <g filter="url(#lv-shadow)">
+      <circle cx="622" cy="512" r="212" fill="url(#lv-honey)"/>
+      <circle cx="402" cy="512" r="212" fill="url(#lv-blue)"/>
+      <circle cx="622" cy="512" r="212" fill="url(#lv-lens)" clip-path="url(#lv-left)"/>
     </g>
-    <rect x="315.4" y="425.1" width="612.6" height="173.7" rx="64.0" fill="#E3E9B0"/>
   </symbol>
 </svg>
 
 <div class="wrap">
   <header class="site-head">
     <a class="brand" href="../">
-      <svg class="mark" aria-hidden="true" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" aria-hidden="true" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </a>
     <nav class="site-nav" aria-label="Sidnavigering">
       <a href="../support/">Support</a>
@@ -136,12 +144,12 @@ details p{padding-bottom:16px}
 
 <main id="main" class="wrap doc">
   <h1>Integritetspolicy</h1>
-  <p class="lede">Gäller appen HelGo för iPhone. Senast uppdaterad 17 november 2026.</p>
+  <p class="lede">Gäller appen Lovday för iPhone. Senast uppdaterad 1 december 2026.</p>
 
   <section class="summary" aria-labelledby="kort">
     <h2 id="kort">Kort sagt</h2>
     <ul>
-      <li>Det du anger i HelGo sparas bara i din telefon. Vi kan inte se det.</li>
+      <li>Det du anger i Lovday sparas bara i din telefon. Vi kan inte se det.</li>
       <li>Det finns inga konton och ingen inloggning.</li>
       <li>Om appen kraschar skickas en anonym felrapport, så att vi kan rätta felet.</li>
       <li>Ingen spårning, ingen reklam och ingen försäljning av uppgifter.</li>
@@ -149,10 +157,10 @@ details p{padding-bottom:16px}
   </section>
 
   <h2>Vem ansvarar</h2>
-  <p>Ilma Group AB, organisationsnummer [org.nr], [postadress], ansvarar för appen och för de uppgifter som beskrivs här. Frågor om integritet skickar du till <a href="mailto:support@helgoapp.se">support@helgoapp.se</a>.</p>
+  <p>Ilma Group AB, organisationsnummer [org.nr], [postadress], ansvarar för appen och för de uppgifter som beskrivs här. Frågor om integritet skickar du till <a href="mailto:support@lovday.se">support@lovday.se</a>.</p>
 
   <h2>Det som stannar i telefonen</h2>
-  <p>Allt du anger i HelGo sparas lokalt i appen på din telefon och skickas inte till oss eller någon annan. Det gäller till exempel:</p>
+  <p>Allt du anger i Lovday sparas lokalt i appen på din telefon och skickas inte till oss eller någon annan. Det gäller till exempel:</p>
   <ul>
     <li>semesterdagar, arbetsdagar, arbetsplats och dina bokade ledigheter</li>
     <li>barnens namn, födelsedatum och skolor, föräldradagar och viktiga datum</li>
@@ -166,7 +174,7 @@ details p{padding-bottom:16px}
     <thead><tr><th>Vad</th><th>Varför och hur</th></tr></thead>
     <tbody>
       <tr><td>Kraschrapporter</td><td>Om appen kraschar skickas en felrapport till vår leverantör Sentry, med servrar i Frankfurt, Tyskland. Rapporten innehåller felet och var i koden det uppstod, appens version, telefonmodell och iOS-version, samt vilka skärmar som visades strax före. Den innehåller inte din plan, dina barn, din lön, något du har skrivit, din IP-adress, skärmbilder eller något som pekar ut dig. Rapporterna sparas i högst 90 dagar och används bara för att hitta och rätta fel. Rättslig grund: vårt berättigade intresse av en app som fungerar.</td></tr>
-      <tr><td>Köp av HelGo Pro</td><td>Köpet görs och hanteras helt av Apple. Vi får inga uppgifter om dig från köpet. Appen frågar App Store på telefonen om du äger Pro. Se <a href="https://www.apple.com/se/legal/privacy/">Apples integritetspolicy</a>.</td></tr>
+      <tr><td>Köp av Lovday Pro</td><td>Köpet görs och hanteras helt av Apple. Vi får inga uppgifter om dig från köpet. Appen frågar App Store på telefonen om du äger Pro. Se <a href="https://www.apple.com/se/legal/privacy/">Apples integritetspolicy</a>.</td></tr>
     </tbody>
   </table>
 
@@ -183,22 +191,22 @@ details p{padding-bottom:16px}
   <p>Enligt dataskyddsförordningen (GDPR) har du rätt att få veta vilka personuppgifter vi behandlar om dig, och att få dem rättade eller raderade. Kraschrapporterna går inte att koppla till dig, så vi kan i regel inte hitta just dina. Hör av dig om du har frågor. Du kan också klaga hos <a href="https://www.imy.se">Integritetsskyddsmyndigheten (IMY)</a>.</p>
 
   <h2>Barn</h2>
-  <p>HelGo är gjord för vuxna som planerar sin ledighet. Uppgifter om barn som du lägger in stannar i telefonen.</p>
+  <p>Lovday är gjord för vuxna som planerar sin ledighet. Uppgifter om barn som du lägger in stannar i telefonen.</p>
 
   <h2>Ändringar</h2>
   <p>Om vi ändrar hur appen hanterar uppgifter uppdaterar vi den här sidan och datumet högst upp innan ändringen gäller.</p>
 
-  <p class="muted">HelGo är ett planeringsstöd. Hur din semester och föräldraledighet fungerar avgörs av ditt kollektivavtal, din arbetsgivare och Försäkringskassan.</p>
+  <p class="muted">Lovday är ett planeringsstöd. Hur din semester och föräldraledighet fungerar avgörs av ditt kollektivavtal, din arbetsgivare och Försäkringskassan.</p>
 </main>
 
 <div class="wrap">
   <footer class="site-foot">
     <span class="brand" aria-hidden="true">
-      <svg class="mark" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </span>
     <nav aria-label="Sidfot"><a href="../">Start</a><a href="../support/">Support</a><a href="../integritet/">Integritet</a></nav>
-    <p>© 2026 HelGo</p>
+    <p>© 2026 Lovday</p>
   </footer>
 </div>
 </body>

@@ -1,6 +1,6 @@
-# helgoapp.se
+# lovday.se
 
-Landningssida för **HelGo** – appen som placerar semesterdagar runt helger och röda dagar.
+Landningssida för **Lovday** – appen som lägger semester och föräldradagar runt helger, röda dagar och barnens lov. (Repot heter fortfarande helgoapp.se efter appens tidigare namn.)
 
 Statisk sida utan byggsteg. `index.html` innehåller all HTML, CSS och den enda raden
 JavaScript (årtalet i sidfoten). Sidan fungerar utan JavaScript.
@@ -13,17 +13,18 @@ integritet/         integritetspolicyn (krävs av App Store)
 support/            supportsidan med vanliga frågor (krävs av App Store)
 img/plan.png|webp   skärmbild av appens planvy
 img/kalender.*      skärmbild av appens kalendervy, mars 2027
-img/appicon-1024.png, apple-touch-icon.png, icon-512.png
-CNAME               helgoapp.se
+img/appicon-1024.png, apple-touch-icon.png, icon-512.png, favicon.svg, favicon-64.png
+img/og.jpg          delningsbild 1200 × 630
+CNAME               lovday.se (läggs till när domänen är köpt och DNS pekar hit)
 robots.txt, sitemap.xml
 .nojekyll           hindrar Jekyll från att processa filerna
 ```
 
 ## Integritet och support
 
-App Store kräver att `https://helgoapp.se/integritet/` och `https://helgoapp.se/support/`
+App Store kräver att `https://lovday.se/integritet/` och `https://lovday.se/support/`
 går att nå när appen skickas in. Länkarna mellan sidorna är relativa, så de fungerar både
-på `almirbabovic-bit.github.io/helgoapp.se/` och på domänen.
+på `almirbabovic-bit.github.io/lovday.se/` och på domänen.
 
 Fyll i `[org.nr]` och `[postadress]` i integritetspolicyn när Ilma Group AB är registrerat.
 Ändras det som skickas från appen, uppdatera policyn och datumet högst upp. Svaren till
@@ -31,11 +32,12 @@ Apples integritetsformulär finns i `docs/app-store.md` i appens repo.
 
 ## Designkälla
 
-Färger, typografi och mått kommer från appens eget underlag,
-`docs/Designunderlag-Helggo.se.md` i repot `almirbabovic-bit/helggo`.
-Ändras tokens i appen (`src/theme/tokens.ts`, `src/theme/brand.json`) ska
-`:root` i `index.html` uppdateras med. Logotypen är appens egen ikon,
-`assets/brand/helgo-appicon-1024.png`, återgiven som inline-SVG med samma geometri.
+Färgerna är appens egna, från `src/theme/tokens.ts` och `src/theme/brand.json` i repot
+`almirbabovic-bit/helggo`: petrol och aprikos för varumärket och kalenderns egna färger
+(semester blå, föräldradagar honung, röda dagar karmin). Ändras de i appen ska `:root` i
+alla tre sidorna uppdateras med. Loggan är appikonen `assets/lovday/lovday-appicon-ios-1024.svg`,
+återgiven som inline-SVG (`#lovday-mark`) med samma gradienter och skugga. Favicon är den
+platta varianten `lovday-favicon.svg`, eftersom effekterna inte syns i 16–32 px.
 
 ## Skärmbilderna
 
@@ -57,12 +59,12 @@ GitHub Pages, publicering från gren:
 
 1. Pusha innehållet till `main`.
 2. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
-3. Settings → Pages → Custom domain: `helgoapp.se` → Save.
+3. Settings → Pages → Custom domain: `lovday.se` → Save.
 4. Kryssa i **Enforce HTTPS** när certifikatet är utfärdat.
 
 ## DNS hos domänleverantören
 
-Apex-domänen `helgoapp.se`:
+Apex-domänen `lovday.se`:
 
 | Typ | Namn | Värde |
 | --- | --- | --- |
@@ -76,7 +78,7 @@ Apex-domänen `helgoapp.se`:
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | almirbabovic-bit.github.io |
 
-Kontroll: `dig helgoapp.se +noall +answer` och `dig www.helgoapp.se +noall +answer`.
+Kontroll: `dig lovday.se +noall +answer` och `dig www.lovday.se +noall +answer`.
 
 ## När appen släpps
 
