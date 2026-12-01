@@ -3,34 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HelGo – placera semesterdagarna där de ger mest ledigt</title>
-<meta name="description" content="HelGo placerar dina semesterdagar runt helger och röda dagar, så att färre dagar räcker till längre sammanhängande ledighet. All planering sker på din telefon. Kommer till App Store och Google Play.">
-<link rel="canonical" href="https://helgoapp.se/">
-<meta name="theme-color" content="#F6F6F0">
+<title>Lovday – mer ledigt för hela familjen</title>
+<meta name="description" content="Lovday lägger semestern och föräldradagarna runt helger och röda dagar, och tar med barnens lov. Samma dagar, mer tid tillsammans. All planering sker i din telefon. Kommer till App Store 2027.">
+<link rel="canonical" href="https://lovday.se/">
+<meta name="theme-color" content="#F6F4F0">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="img/appicon-1024.png" sizes="any" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
-<meta property="og:site_name" content="HelGo">
-<meta property="og:url" content="https://helgoapp.se/">
-<meta property="og:title" content="HelGo – placera semesterdagarna där de ger mest ledigt">
-<meta property="og:description" content="Färre semesterdagar, längre sammanhängande ledighet. All planering sker på din telefon.">
-<meta property="og:image" content="https://helgoapp.se/img/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:site_name" content="Lovday">
+<meta property="og:url" content="https://lovday.se/">
+<meta property="og:title" content="Lovday – mer ledigt för hela familjen">
+<meta property="og:description" content="Semester, föräldradagar och barnens lov i en plan. All planering sker i din telefon.">
+<meta property="og:image" content="https://lovday.se/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lovday-loggan, två cirklar i blått och honung, och texten Mer ledigt för hela familjen.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
-  /* Hämtade ur appens designunderlag: docs/Designunderlag-Helggo.se.md */
-  --paper:#F6F6F0; --surface:#FFFFFF;
-  --ink:#183C34; --text:#233D36; --muted:#5A6960;
-  --primary:#214F41; --on-primary:#FFFFFF;
-  --muted-on-primary:#CAD7C9; --line-on-primary:#4B6E5F;
-  --soft:#E6EEE5; --selected:#F0F3E9; --suggest:#E3EFCF; --accent:#E7EDBB;
-  --line:#E1E5DC;
-  --holiday:#A34C3C; --holiday-soft:#FBE4DF; --weekend:#E7E8E6;
-  --logo-green:#234F40; --logo-lime:#E3E9B0; --logo-muted:#5D7D62;
+  /* Lovday: petrol och aprikos. Samma värden som appen, src/theme/tokens.ts
+     och src/theme/brand.json i repot almirbabovic-bit/helggo. */
+  --paper:#F6F4F0; --surface:#FFFFFF;
+  --ink:#10303A; --text:#183A44; --muted:#475A60;
+  --primary:#0F4C5C; --on-primary:#FFFFFF;
+  --muted-on-primary:#BFD9DE; --line-on-primary:#2E6B7A;
+  --soft:#E3F0F2; --selected:#EAF4F5; --accent:#F9CBA8;
+  --line:#E2E0DA;
+  /* Kalenderns färger, samma i appen: semester blå, föräldradagar honung, röda dagar karmin. */
+  --vacation:#2B5797; --vacation-soft:#DCE7F6;
+  --parental:#7A5200; --parental-soft:#FCEFC6;
+  --holiday:#B0363C; --holiday-soft:#FCE3E5; --weekend:#EBEAE5;
+  --brand:#0F4C5C; --focus:#2E6B7A;
   --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px;
   --gut:24px;
 }
@@ -46,7 +52,7 @@ h1,h2,h3{color:var(--ink); font-weight:600; letter-spacing:-0.0375em; margin:0}
 p{margin:0}
 img{max-width:100%; height:auto; display:block}
 a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--logo-muted); outline-offset:3px; border-radius:6px}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
 
 .wrap{width:100%; max-width:1120px; margin-inline:auto; padding-inline:var(--gut)}
 .skip{position:absolute; left:-9999px; top:0; background:var(--primary); color:#fff;
@@ -57,7 +63,7 @@ a{color:var(--ink)}
 .site-head{display:flex; align-items:center; justify-content:space-between; gap:16px;
   padding-block:20px; flex-wrap:wrap}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none;
-  min-height:44px; color:var(--logo-green)}
+  min-height:44px; color:var(--brand)}
 .brand .mark{width:34px; height:34px; flex:none; border-radius:9px}
 .brand .word{font-size:23px; font-weight:700; letter-spacing:-0.04em}
 .site-nav{display:flex; align-items:center; gap:4px}
@@ -75,8 +81,8 @@ a{color:var(--ink)}
 .hero-shot{justify-self:center}
 
 /* Telefonram */
-.phone{width:min(300px,78vw); border:9px solid #1B2A23; border-radius:40px;
-  background:#1B2A23; overflow:hidden; box-shadow:0 14px 34px rgba(24,60,52,.14)}
+.phone{width:min(300px,78vw); border:9px solid #0A2C35; border-radius:40px;
+  background:#0A2C35; overflow:hidden; box-shadow:0 14px 34px rgba(15,76,92,.18)}
 .phone img{border-radius:31px}
 
 /* ---------- Butiksstatus ---------- */
@@ -97,7 +103,7 @@ a{color:var(--ink)}
 
 .run{background:var(--surface); border:1px solid var(--line);
   border-radius:var(--r-lg); padding:26px 22px}
-.run-grid{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px;
+.run-grid{display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px;
   margin:0; padding:0; list-style:none}
 .run-grid li{text-align:center}
 .cell{display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -107,7 +113,10 @@ a{color:var(--ink)}
 .c-holiday{background:var(--holiday-soft)}
 .c-holiday .d,.c-holiday .m{color:var(--holiday)}
 .c-weekend{background:var(--weekend)}
-.c-vac{background:var(--suggest); outline:2px dashed var(--primary); outline-offset:-2px}
+.c-vac{background:var(--vacation-soft); outline:2px dashed var(--vacation); outline-offset:-2px}
+.c-vac .d{color:var(--vacation)}
+.c-par{background:var(--parental-soft); outline:2px dashed var(--parental); outline-offset:-2px}
+.c-par .d,.c-par .m{color:var(--parental)}
 .run-foot{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:22px;
   padding-top:20px; border-top:1px solid var(--line)}
 .tally{font-size:17px; line-height:26px; color:var(--ink)}
@@ -116,7 +125,8 @@ a{color:var(--ink)}
   font-size:13px; line-height:20px; color:var(--muted)}
 .key li{display:flex; align-items:center; gap:8px}
 .sw{width:14px; height:14px; border-radius:4px; flex:none}
-.sw.v{background:var(--suggest); outline:2px dashed var(--primary); outline-offset:-2px}
+.sw.v{background:var(--vacation-soft); outline:2px dashed var(--vacation); outline-offset:-2px}
+.sw.p{background:var(--parental-soft); outline:2px dashed var(--parental); outline-offset:-2px}
 .sw.h{background:var(--holiday-soft)}
 .sw.w{background:var(--weekend)}
 .caption{font-size:13px; line-height:20px; color:var(--muted); margin-top:16px; max-width:70ch}
@@ -127,6 +137,9 @@ a{color:var(--ink)}
 .feats{display:grid; gap:28px; margin:0; padding:0}
 .feats div{padding-left:18px; border-left:2px solid var(--accent)}
 .feats h3{font-size:19px; line-height:26px; margin-bottom:6px}
+.tag{display:inline-block; vertical-align:2px; margin-left:8px; padding:2px 10px; border-radius:999px;
+  background:var(--soft); color:var(--primary); font-size:12px; line-height:18px; font-weight:600}
+.fine{font-size:13px; line-height:20px; color:var(--muted); margin-top:24px}
 .feats p{color:var(--muted)}
 
 /* ---------- Integritet ---------- */
@@ -141,7 +154,7 @@ a{color:var(--ink)}
 .closing h2{color:var(--on-primary); font-size:clamp(24px,3vw,32px); line-height:1.15;
   margin-bottom:10px; max-width:20ch}
 .closing p{color:var(--muted-on-primary); max-width:48ch}
-.closing .store{background:#2E5A4D; border-color:var(--line-on-primary);
+.closing .store{background:#165A6B; border-color:var(--line-on-primary);
   color:var(--on-primary)}
 .closing .store .s-top{color:var(--muted-on-primary)}
 
@@ -158,7 +171,7 @@ a{color:var(--ink)}
   .hero,.split,.privacy{grid-template-columns:1fr; gap:40px}
   .hero{padding-block:24px 48px; text-align:left}
   .split .shot-col{order:-1; justify-self:center}
-  .run-grid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+  .run-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
 }
 @media (max-width:560px){
   :root{--gut:20px}
@@ -178,28 +191,31 @@ a{color:var(--ink)}
 <a class="skip" href="#main">Hoppa till innehållet</a>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
-  <symbol id="helgo-mark" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="#234F40"/>
-    <g fill="#5D7D62">
-      <rect x="96.0" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="205.7" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="425.1" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="96.0" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="315.4" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="534.9" y="644.6" width="173.7" height="173.7" rx="45.7"/>
-      <rect x="754.3" y="644.6" width="173.7" height="173.7" rx="45.7"/>
+  <defs>
+    <linearGradient id="lv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17687A"/><stop offset="1" stop-color="#0A3A47"/></linearGradient>
+    <radialGradient id="lv-sheen" cx="0.28" cy="0.12" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lv-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6DBF5"/><stop offset="1" stop-color="#8FB1DE"/></linearGradient>
+    <linearGradient id="lv-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDF92"/><stop offset="1" stop-color="#EDB948"/></linearGradient>
+    <linearGradient id="lv-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EEE4"/></linearGradient>
+    <clipPath id="lv-left"><circle cx="402" cy="512" r="212"/></clipPath>
+    <filter id="lv-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="30"/><feOffset dy="26" result="b"/><feFlood flood-color="#03161C" flood-opacity="0.45"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="lovday-mark" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" fill="url(#lv-bg)"/>
+    <rect width="1024" height="1024" fill="url(#lv-sheen)"/>
+    <g filter="url(#lv-shadow)">
+      <circle cx="622" cy="512" r="212" fill="url(#lv-honey)"/>
+      <circle cx="402" cy="512" r="212" fill="url(#lv-blue)"/>
+      <circle cx="622" cy="512" r="212" fill="url(#lv-lens)" clip-path="url(#lv-left)"/>
     </g>
-    <rect x="315.4" y="425.1" width="612.6" height="173.7" rx="64.0" fill="#E3E9B0"/>
   </symbol>
 </svg>
 
 <div class="wrap">
   <header class="site-head">
     <a class="brand" href="/">
-      <svg class="mark" aria-hidden="true" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" aria-hidden="true" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </a>
     <nav class="site-nav" aria-label="Sidnavigering">
       <a href="#exempel">Exempel</a>
@@ -214,10 +230,10 @@ a{color:var(--ink)}
   <div class="wrap">
     <section class="hero">
       <div>
-        <p class="kicker">Din tid, lite smartare planerad</p>
-        <h1>Mer plats för livet.</h1>
-        <p class="lede">HelGo placerar dina semesterdagar runt helger och röda dagar, så att
-          färre dagar räcker till längre sammanhängande ledighet.</p>
+        <p class="kicker">Semester, föräldradagar och lov</p>
+        <h1>Mer ledigt för hela familjen.</h1>
+        <p class="lede">Lovday lägger semestern och föräldradagarna runt helger och röda dagar,
+          och tar med barnens lov. Samma dagar, mer tid tillsammans.</p>
 
         <ul class="stores">
           <li class="store">
@@ -238,7 +254,7 @@ a{color:var(--ink)}
           <picture>
             <source srcset="img/plan.webp" type="image/webp">
             <img src="img/plan.png" width="780" height="1578"
-                 alt="HelGo-appens planvy. Rubriken Din ledighet står över texten 56 dagar ledigt, med underraden Med 25 av dina 25 semesterdagar, i 6 perioder. Under den listas de planerade ledighetsperioderna.">
+                 alt="Lovday-appens planvy. Rubriken Din ledighet står över texten 56 dagar ledigt, med underraden Med 25 av dina 25 semesterdagar, i 6 perioder. Under den listas de planerade ledighetsperioderna.">
           </picture>
         </div>
       </div>
@@ -248,39 +264,48 @@ a{color:var(--ink)}
   <div class="wrap">
     <section class="band" id="exempel" aria-labelledby="exempel-rubrik">
       <div class="band-head">
-        <h2 id="exempel-rubrik">Fyra semesterdagar, tio lediga.</h2>
+        <h2 id="exempel-rubrik">Åtta uttagna dagar, sexton lediga.</h2>
         <p>Påsken 2027 ligger ovanligt bra till. Långfredagen, påskdagen och annandag påsk
-          gör grovjobbet — fyra semesterdagar binder ihop resten.</p>
+          gör grovjobbet. Fyra semesterdagar före och fyra föräldradagar efter binder ihop resten,
+          samtidigt som barnen har påsklov.</p>
       </div>
 
       <div class="run">
         <ol class="run-grid">
+          <li><div class="cell c-weekend"><span class="d">20</span><span class="m">lör</span></div></li>
+          <li><div class="cell c-weekend"><span class="d">21</span><span class="m">sön</span></div></li>
+          <li><div class="cell c-vac"><span class="d">22</span><span class="m">mån</span></div></li>
+          <li><div class="cell c-vac"><span class="d">23</span><span class="m">tis</span></div></li>
+          <li><div class="cell c-vac"><span class="d">24</span><span class="m">ons</span></div></li>
+          <li><div class="cell c-vac"><span class="d">25</span><span class="m">tor</span></div></li>
           <li><div class="cell c-holiday"><span class="d">26</span><span class="m">fre</span></div></li>
           <li><div class="cell c-weekend"><span class="d">27</span><span class="m">lör</span></div></li>
           <li><div class="cell c-holiday"><span class="d">28</span><span class="m">sön</span></div></li>
           <li><div class="cell c-holiday"><span class="d">29</span><span class="m">mån</span></div></li>
-          <li><div class="cell c-vac"><span class="d">30</span><span class="m">tis</span></div></li>
-          <li><div class="cell c-vac"><span class="d">31</span><span class="m">ons</span></div></li>
-          <li><div class="cell c-vac"><span class="d">1</span><span class="m">tor</span></div></li>
-          <li><div class="cell c-vac"><span class="d">2</span><span class="m">fre</span></div></li>
+          <li><div class="cell c-par"><span class="d">30</span><span class="m">tis</span></div></li>
+          <li><div class="cell c-par"><span class="d">31</span><span class="m">ons</span></div></li>
+          <li><div class="cell c-par"><span class="d">1</span><span class="m">tor</span></div></li>
+          <li><div class="cell c-par"><span class="d">2</span><span class="m">fre</span></div></li>
           <li><div class="cell c-weekend"><span class="d">3</span><span class="m">lör</span></div></li>
           <li><div class="cell c-weekend"><span class="d">4</span><span class="m">sön</span></div></li>
         </ol>
 
         <ul class="key">
-          <li><span class="sw v" aria-hidden="true"></span>Semesterdag du tar ut</li>
+          <li><span class="sw v" aria-hidden="true"></span>Semesterdag</li>
+          <li><span class="sw p" aria-hidden="true"></span>Föräldradag</li>
           <li><span class="sw h" aria-hidden="true"></span>Röd dag</li>
           <li><span class="sw w" aria-hidden="true"></span>Helg</li>
         </ul>
 
         <div class="run-foot">
-          <p class="tally"><b>26 mars – 4 april 2027.</b> Tio dagar i sträck för fyra semesterdagar.</p>
+          <p class="tally"><b>20 mars – 4 april 2027.</b> Sexton dagar i sträck för fyra semesterdagar och fyra föräldradagar.</p>
         </div>
       </div>
 
       <p class="caption">Exemplet förutsätter måndag–fredag som arbetsvecka och att helger och
         röda dagar redan är lediga. Röda dagar i påsken 2027: långfredagen 26 mars,
-        påskdagen 28 mars och annandag påsk 29 mars.</p>
+        påskdagen 28 mars och annandag påsk 29 mars. Påsklovet ligger vecka 13 i bland annat
+        Stockholm och Göteborg. Kontrollera lovet med barnens skola.</p>
     </section>
   </div>
 
@@ -291,32 +316,39 @@ a{color:var(--ink)}
           <picture>
             <source srcset="img/kalender.webp" type="image/webp">
             <img src="img/kalender.png" width="780" height="1578" loading="lazy"
-                 alt="HelGo-appens kalendervy för mars 2027. Röda dagar och helger är färgmarkerade och appens föreslagna semesterdagar har streckad ram.">
+                 alt="Lovday-appens kalendervy för mars 2027. Röda dagar och helger är färgmarkerade och appens föreslagna semesterdagar har streckad ram.">
           </picture>
         </div>
       </div>
       <div>
         <div class="band-head" style="margin-bottom:32px">
           <h2 id="funktioner-rubrik">Hela året på en skärm.</h2>
-          <p>Du anger hur många semesterdagar du har. HelGo räknar ut var de gör mest nytta.</p>
+          <p>Du anger dina semesterdagar och föräldradagar. Lovday räknar ut var de gör mest nytta
+            för dig och barnen.</p>
         </div>
         <div class="feats">
+          <div>
+            <h3>Semester och föräldradagar ihop</h3>
+            <p>Föräldradagarna läggs bredvid semestern, så att ledigheterna blir längre. Du ser
+              vad dagarna kostar i lön och när de brinner inne.</p>
+          </div>
+          <div>
+            <h3>Barnens lov är med</h3>
+            <p>Välj barnens skola, så fylls sportlov, påsklov, höstlov och jullov i. Röda dagar
+              och klämdagar finns redan inlagda.</p>
+          </div>
           <div>
             <h3>Förslag du kan ändra</h3>
             <p>Appen föreslår perioder och visar dem med streckad ram i kalendern.
               Tryck på en dag för att planera om.</p>
           </div>
           <div>
-            <h3>Röda dagar är redan inlagda</h3>
-            <p>Svenska helgdagar och klämdagar finns med, så du slipper hålla reda på
-              när påsken och midsommar infaller.</p>
-          </div>
-          <div>
-            <h3>Se vad planen ger</h3>
-            <p>Planvyn summerar hur många lediga dagar dina semesterdagar faktiskt blir,
-              och hur de fördelar sig över året.</p>
+            <h3>Planera året, även i två hem <span class="tag">Kommer senare</span></h3>
+            <p>Bor barnen växelvis? Lovday ska kunna dela lov och semester rättvist mellan två hem.</p>
           </div>
         </div>
+        <p class="fine">Föräldradagar, skollov och fler planeringsår ingår i Lovday Pro, ett engångsköp
+          utan prenumeration.</p>
       </div>
     </section>
   </div>
@@ -327,7 +359,7 @@ a{color:var(--ink)}
         <h2 id="integritet-rubrik">Allt stannar i telefonen.</h2>
       </div>
       <div>
-        <p>HelGo har inget konto och ingen inloggning. Din plan, dina barn och din lön sparas
+        <p>Lovday har inget konto och ingen inloggning. Din plan, dina barn och din lön sparas
           lokalt på enheten och skickas ingenstans. Om appen kraschar skickas en anonym felrapport,
           så att felet kan rättas. Läs mer i <a href="integritet/">integritetspolicyn</a>.</p>
       </div>
@@ -336,7 +368,7 @@ a{color:var(--ink)}
 
   <div class="wrap">
     <section class="closing" id="slapp" aria-labelledby="slapp-rubrik">
-      <h2 id="slapp-rubrik">HelGo släpps till iPhone och Android.</h2>
+      <h2 id="slapp-rubrik">Lovday kommer till iPhone 2027.</h2>
       <p>Sidan uppdateras med länkar till App Store och Google Play så snart appen finns där.</p>
       <ul class="stores">
         <li class="store">
@@ -356,11 +388,11 @@ a{color:var(--ink)}
 <div class="wrap">
   <footer class="site-foot">
     <span class="brand" aria-hidden="true">
-      <svg class="mark" focusable="false"><use href="#helgo-mark"/></svg>
-      <span class="word">HelGo</span>
+      <svg class="mark" focusable="false"><use href="#lovday-mark"/></svg>
+      <span class="word">Lovday</span>
     </span>
     <nav class="foot-nav" aria-label="Sidfot"><a href="support/">Support</a><a href="integritet/">Integritet</a></nav>
-    <p>© <span id="ar">2026</span> HelGo · Mer tid för livet utanför jobbet.</p>
+    <p>© <span id="ar">2026</span> Lovday · Planera året för dig och barnen.</p>
   </footer>
 </div>
 
