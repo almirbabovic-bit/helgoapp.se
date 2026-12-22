@@ -90,6 +90,23 @@
   </ol>
 </section>
 
+<section class="wrap part" aria-labelledby="film">
+  <div class="pair">
+    <div>
+      <h2 id="film">Ett år på arton sekunder</h2>
+      <p id="film-text">Tjugofem semesterdagar faller på plats i året och blir 56 lediga dagar. Sedan ser du planen i telefonen, hur du väljer egna dagar och när barnen har lov.</p>
+      <p class="fine">Filmen har ljud men inget tal.</p>
+    </div>
+    <div class="film" id="film-ruta">
+      <video controls playsinline preload="none" poster="film/lovday.webp" width="720" height="1280" aria-label="Film om Lovday" aria-describedby="film-text">
+        <source src="film/lovday.mp4" type="video/mp4">
+        <a href="film/lovday.mp4">Öppna filmen</a>
+      </video>
+      <button type="button" id="spela" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200z"/></svg>Spela filmen</button>
+    </div>
+  </div>
+</section>
+
 <section class="wrap part" aria-labelledby="barn">
   <h2 id="barn" style="margin-bottom:44px;max-width:15em">När du planerar för barnen också</h2>
   <div class="pair">
@@ -185,6 +202,13 @@
     bands.classList.remove('new'); bands.getBoundingClientRect(); bands.classList.add('new');
   }
   ask.addEventListener('change', function (event) { show(event.target.value); });
+  // Filmen laddas först när man trycker. Utan JavaScript finns webbläsarens egna knappar.
+  var film = document.querySelector('.film video'), play = get('spela');
+  film.controls = false; play.hidden = false;
+  play.addEventListener('click', function () {
+    play.hidden = true; film.controls = true; film.play(); film.focus();
+  });
+  film.addEventListener('ended', function () { film.controls = false; film.load(); play.hidden = false; play.focus({ preventScroll: true }); });
   // Webbläsaren kan minnas ett tidigare val när man går tillbaka.
   window.addEventListener('pageshow', function () {
     var chosen = ask.querySelector('input:checked').value;

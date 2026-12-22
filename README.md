@@ -11,6 +11,7 @@ support/            hjälp och kontakt (krävs av App Store)
 css/lovday.css      all formgivning, för alla tre sidor
 fonts/              Familjen Grotesk 600, samma som i appen (licens: OFL.txt)
 img/app-*.webp      skärmbilder ur appen
+film/               filmen (720 × 1280) och dess förstabild
 img/og.jpg          bild när länken delas, 1200 × 630
 ```
 
@@ -25,7 +26,7 @@ img/og.jpg          bild när länken delas, 1200 × 630
 
 ## När appen finns i App Store
 
-Byt raden *Kommer till iPhone 2027.* på startsidan mot Apples egen knapp *Hämta i App Store* med länk. Rita inte en egen knapp. Uppdatera också svaret om Android om det ändras.
+Filmen slutar med *Kommer till iPhone 2027*, så den behöver ett nytt slut. Byt raden *Kommer till iPhone 2027.* på startsidan mot Apples egen knapp *Hämta i App Store* med länk. Rita inte en egen knapp. Uppdatera också svaret om Android om det ändras.
 
 ## Integritetspolicyn ska följa appen
 
