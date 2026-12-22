@@ -61,7 +61,9 @@ a { color: var(--primary); text-underline-offset: 3px; }
 .tiles input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
 .total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-top: 26px; color: var(--accent); font: 600 clamp(24px, 2.6vw, 34px)/1.1 var(--display); letter-spacing: -.02em; }
 .total b { font-size: clamp(104px, 13vw, 176px); font-weight: 600; line-height: .84; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.said { margin-top: 14px; max-width: 30em; }
+.said { display: grid; margin-top: 14px; max-width: 30em; }
+.said span { grid-area: 1 / 1; visibility: hidden; }
+.said .on { visibility: visible; }
 .arc { display: block; width: 100%; height: clamp(150px, 23vw, 330px); margin-top: clamp(12px, 3vw, 28px); }
 .arc .area { fill: var(--natt-arc); }
 .arc .bands path { fill: var(--natt-vacation); }
@@ -110,17 +112,18 @@ a { color: var(--primary); text-underline-offset: 3px; }
 .steps h3::before { content: counter(s) ". "; }
 .steps p { margin-top: 10px; color: var(--muted); }
 
-.pair { display: grid; gap: 32px; align-items: center; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
 .pair + .pair { margin-top: clamp(56px, 8vw, 104px); }
 .pair p { margin-top: 14px; color: var(--muted); }
 .pair ul { margin: 10px 0 0; padding: 0; list-style: none; }
 .pair li { padding-block: 13px; border-top: 1px solid var(--line); }
 .pair .with { margin-top: 26px; color: var(--ink); font-weight: 600; }
 
-/* Filmen */
-.film { position: relative; width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: var(--natt); }
-.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.film button { position: absolute; left: 50%; top: 43%; display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 0 28px 0 20px; border: 0; border-radius: 999px; transform: translate(-50%, -50%); background: var(--accent); color: var(--natt); font: 600 19px/1 system-ui, -apple-system, sans-serif; white-space: nowrap; cursor: pointer; }
+/* Filmen. På mobilen högst knappt två tredjedelar av det som syns, även när
+   Safaris adressfält är framme (svh), så att rubriken och knappen ryms ihop. */
+.film { position: relative; width: clamp(200px, 64svh * 9 / 16, 280px); max-width: 100%; margin-inline: auto; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: var(--natt); }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film button { position: absolute; left: 50%; top: 43%; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 13px; border: 0; border-radius: 999px; transform: translate(-50%, -50%); background: var(--accent); color: var(--natt); font: 600 17px/1 system-ui, -apple-system, sans-serif; white-space: nowrap; cursor: pointer; }
 .film button[hidden] { display: none; }
 .film button::after { content: ""; position: absolute; inset: -400px; }
 .film button:hover { background: #FFF; }
@@ -179,6 +182,8 @@ details p { padding-bottom: 20px; max-width: 42em; color: var(--muted); }
   .stage { padding-inline: clamp(20px, 3vw, 40px); }
   .pair { grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 96px); }
   .pair.flip .stage { order: 2; }
+  .film { width: 360px; }
+  .film button { min-height: 60px; padding: 0 28px 0 20px; font-size: 19px; }
   .price { grid-template-columns: 1fr 1fr; }
   .asked { grid-template-columns: 1fr 1.7fr; gap: 64px; }
 }

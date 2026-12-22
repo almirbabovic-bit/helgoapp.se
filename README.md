@@ -8,7 +8,7 @@ Statiska sidor utan byggsteg. Inga kakor, ingen statistik och inget som hämtas 
 index.html          startsidan
 integritet/         integritetspolicyn (krävs av App Store)
 support/            hjälp och kontakt (krävs av App Store)
-css/lovday.css      all formgivning, för alla tre sidor
+css/lovday.css      all formgivning, för alla tre sidor. Höj ?v= i sidorna när den ändras
 fonts/              Familjen Grotesk 600, samma som i appen (licens: OFL.txt)
 img/app-*.webp      skärmbilder ur appen
 film/               filmen (720 × 1280) och dess förstabild
