@@ -1,196 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support – Lovday</title>
-<meta name="description" content="Hjälp med Lovday: köp och återställning av Pro, ny telefon, hur planen räknas och hur du når oss.">
+<title>Hjälp – Lovday</title>
+<meta name="description" content="Svar på vanliga frågor om Lovday: hur planen räknas, barnens lov, två hem, Pro och dina uppgifter.">
 <link rel="canonical" href="https://lovday.se/support/">
-<meta name="theme-color" content="#F6F4F0">
+<meta name="theme-color" content="#0B3441">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<style>
-:root{
-  /* Lovday: petrol och aprikos. Samma värden som appen, src/theme/tokens.ts
-     och src/theme/brand.json i repot almirbabovic-bit/helggo. */
-  --paper:#F6F4F0; --surface:#FFFFFF;
-  --ink:#10303A; --text:#183A44; --muted:#475A60;
-  --primary:#0F4C5C; --on-primary:#FFFFFF;
-  --muted-on-primary:#BFD9DE; --line-on-primary:#2E6B7A;
-  --soft:#E3F0F2; --selected:#EAF4F5; --accent:#F9CBA8;
-  --line:#E2E0DA;
-  /* Kalenderns färger, samma i appen: semester blå, föräldradagar honung, röda dagar karmin. */
-  --vacation:#2B5797; --vacation-soft:#DCE7F6;
-  --parental:#7A5200; --parental-soft:#FCEFC6;
-  --holiday:#B0363C; --holiday-soft:#FCE3E5; --weekend:#EBEAE5;
-  --brand:#0F4C5C; --focus:#2E6B7A;
-  --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:28px;
-  --gut:24px;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{
-  margin:0; background:var(--paper); color:var(--text);
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:16px; line-height:25px; -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{color:var(--ink); font-weight:600; letter-spacing:-0.0375em; margin:0}
-p{margin:0}
-img{max-width:100%; height:auto; display:block}
-a{color:var(--ink)}
-:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
-
-.wrap{width:100%; max-width:1120px; margin-inline:auto; padding-inline:var(--gut)}
-.skip{position:absolute; left:-9999px; top:0; background:var(--primary); color:#fff;
-  padding:12px 18px; border-radius:0 0 var(--r-sm) 0; z-index:10}
-.skip:focus{left:0}
-
-/* ---------- Sidhuvud ---------- */
-.site-head{display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding-block:20px; flex-wrap:wrap}
-.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none;
-  min-height:44px; color:var(--brand)}
-.brand .mark{width:34px; height:34px; flex:none; border-radius:9px}
-.brand .word{font-size:23px; font-weight:700; letter-spacing:-0.04em}
-.site-nav{display:flex; align-items:center; gap:4px}
-.site-nav a{display:inline-flex; align-items:center; min-height:44px; padding-inline:14px;
-  font-size:15px; text-decoration:none; border-radius:999px}
-.site-nav a:hover{background:var(--soft)}
-
-
-/* ---------- Sidfot ---------- */
-.site-foot{border-top:1px solid var(--line); padding-block:28px 40px;
-  display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center;
-  justify-content:space-between; font-size:13px; line-height:20px; color:var(--muted)}
-.site-foot .brand .word{font-size:19px}
-
-/* ---------- Textsida ---------- */
-.doc{max-width:720px; padding-block:24px 64px}
-.doc h1{font-size:clamp(32px,4.6vw,44px); line-height:1.1; margin-bottom:12px}
-.doc h2{font-size:22px; line-height:1.3; margin:44px 0 10px}
-.doc p,.doc li{font-size:17px; line-height:27px; max-width:65ch}
-.doc p+p{margin-top:14px}
-.doc ul{padding-left:22px; margin:10px 0 0}
-.doc li+li{margin-top:6px}
-.doc ul+p,.doc table+p{margin-top:14px}
-.doc a{color:var(--primary)}
-.lede{font-size:18px; line-height:28px; color:var(--muted)}
-.muted{color:var(--muted); font-size:15px !important}
-.summary{background:var(--primary); color:var(--on-primary); border-radius:var(--r-lg); padding:28px; margin-top:32px}
-.summary h2{color:var(--accent); margin:0 0 10px; font-size:20px}
-.summary li{color:var(--on-primary)}
-.contact{background:var(--soft); border-radius:var(--r-lg); padding:28px; margin-top:32px}
-.contact h2{margin-top:0}
-table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; font-size:15px; line-height:23px; margin-top:12px}
-th,td{text-align:left; vertical-align:top; padding:14px 16px; border-top:1px solid var(--line)}
-th{background:var(--soft); color:var(--ink); border-top:0; font-weight:600}
-td:first-child{font-weight:600; color:var(--ink); white-space:nowrap}
-details{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); margin-top:10px; padding:0 18px}
-summary{cursor:pointer; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600; color:var(--ink); list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+"; font-size:22px; color:var(--muted); flex:none}
-details[open] summary::after{content:"–"}
-details p{padding-bottom:16px}
-.site-nav a[aria-current="page"]{background:var(--soft); color:var(--ink); font-weight:600}
-.site-foot nav{display:flex; gap:4px 18px; flex-wrap:wrap}
-.site-foot nav a{color:var(--muted); min-height:44px; display:inline-flex; align-items:center}
-@media (max-width:560px){
-  :root{--gut:20px}
-  table,thead,tbody,tr,th,td{display:block} thead{display:none}
-  tr{border-top:1px solid var(--line); padding:10px 0} tr:first-child{border-top:0}
-  td{border-top:0; padding:4px 16px; white-space:normal}
-}
-</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Lovday">
+<meta property="og:url" content="https://lovday.se/support/">
+<meta property="og:title" content="Hjälp – Lovday">
+<meta property="og:description" content="Svar på vanliga frågor om Lovday: hur planen räknas, barnens lov, två hem, Pro och dina uppgifter.">
+<meta property="og:image" content="https://lovday.se/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samma semester. Mer ledigt. Under texten syns året som en båge med ledigheterna som ljusa band.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/familjen-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/lovday.css">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
-
-<svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
-  <defs>
-    <linearGradient id="lv-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17687A"/><stop offset="1" stop-color="#0A3A47"/></linearGradient>
-    <radialGradient id="lv-sheen" cx="0.28" cy="0.12" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
-    <linearGradient id="lv-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6DBF5"/><stop offset="1" stop-color="#8FB1DE"/></linearGradient>
-    <linearGradient id="lv-honey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDF92"/><stop offset="1" stop-color="#EDB948"/></linearGradient>
-    <linearGradient id="lv-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3EEE4"/></linearGradient>
-    <clipPath id="lv-left"><circle cx="402" cy="512" r="212"/></clipPath>
-    <filter id="lv-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="30"/><feOffset dy="26" result="b"/><feFlood flood-color="#03161C" flood-opacity="0.45"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <symbol id="lovday-mark" viewBox="0 0 1024 1024">
-    <rect width="1024" height="1024" fill="url(#lv-bg)"/>
-    <rect width="1024" height="1024" fill="url(#lv-sheen)"/>
-    <g filter="url(#lv-shadow)">
-      <circle cx="622" cy="512" r="212" fill="url(#lv-honey)"/>
-      <circle cx="402" cy="512" r="212" fill="url(#lv-blue)"/>
-      <circle cx="622" cy="512" r="212" fill="url(#lv-lens)" clip-path="url(#lv-left)"/>
-    </g>
-  </symbol>
-</svg>
-
-<div class="wrap">
-  <header class="site-head">
-    <a class="brand" href="../">
-      <svg class="mark" aria-hidden="true" focusable="false"><use href="#lovday-mark"/></svg>
-      <span class="word">Lovday</span>
-    </a>
-    <nav class="site-nav" aria-label="Sidnavigering">
-      <a href="../support/" aria-current="page">Support</a>
-      <a href="../integritet/">Integritet</a>
-    </nav>
-  </header>
-</div>
-
-<main id="main" class="wrap doc">
-  <h1>Support</h1>
-  <p class="lede">Hjälp med Lovday för iPhone.</p>
-
-  <section class="contact" aria-labelledby="kontakt">
-    <h2 id="kontakt">Kontakta oss</h2>
-    <p>Mejla <a href="mailto:support@lovday.se">support@lovday.se</a>. Vi svarar vanligtvis inom två arbetsdagar. Berätta gärna vilken iPhone och iOS-version du har, och vad du gjorde när problemet uppstod. Skicka inte din lön eller annat känsligt i mejlet.</p>
-  </section>
-
-  <h2>Lovday Pro</h2>
-  <details><summary>Vad ingår i Pro?</summary>
-    <p>Föräldradagar i planen, barnen och dagar som brinner inne, vad föräldradagarna kostar i lön, skollov för din kommun, studiedagar och stängda dagar, fler planeringsår, fler strategier samt kalender och påminnelser. Semesterplanen för ett år är alltid gratis.</p></details>
-  <details><summary>Är Pro en prenumeration?</summary>
-    <p>Nej. Pro är ett engångsköp. Du betalar en gång och behåller det.</p></details>
-  <details><summary>Jag har köpt Pro men det syns inte</summary>
-    <p>Öppna <strong>Inställningar → Köp och återställning</strong> och tryck på <strong>Återställ köp</strong>. Se till att du är inloggad i App Store med samma Apple-konto som när du köpte och att telefonen är ansluten till internet.</p></details>
-  <details><summary>Kan familjen använda mitt köp?</summary>
-    <p>Ja, via Familjedelning. Familjemedlemmarna öppnar Lovday och trycker på <strong>Återställ köp</strong>.</p></details>
-  <details><summary>Hur får jag pengarna tillbaka?</summary>
-    <p>Återbetalningar hanteras av Apple. Begär den på <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Efter en återbetalning försvinner Pro från appen.</p></details>
+<div class="natt"><header class="wrap head">
+    <a class="brand" href="../" aria-label="Lovday, startsidan"><svg viewBox="16.5 28 67 44" aria-hidden="true" focusable="false"><circle cx="38.5" cy="50" r="22" fill="#A9C6EC"/><circle cx="61.5" cy="50" r="22" fill="#F6CF6E"/><path d="M50 31.245a22 22 0 0 1 0 37.51a22 22 0 0 1 0-37.51z" fill="#fff"/></svg><span>Lovday</span></a>
+    <nav class="nav" aria-label="Meny"><a href="../#sa-funkar-det">Så funkar det</a><a href="../#pris">Pris</a><a href="../support/">Hjälp</a></nav>
+  </header></div>
+<main id="main" class="wrap"><div class="doc">
+  <h1>Hjälp</h1>
+  <p class="lead">Svar på vanliga frågor om Lovday för iPhone.</p>
 
   <h2>Planen</h2>
-  <details><summary>Hur räknar Lovday?</summary>
-    <p>Lovday går igenom året dag för dag. Helger, röda dagar och dina lediga arbetsdagar är redan lediga. Appen letar upp de arbetsdagar där en semesterdag ger flest lediga dagar i rad och fördelar dina dagar efter det du valt under <strong>Vad är viktigast</strong>. Tryck på <strong>Så räknar vi</strong> på startsidan för detaljer.</p></details>
-  <details><summary>Stämmer reglerna för min arbetsplats?</summary>
-    <p>Ställ in arbetsplats, aftnar och arbetsdagar under Inställningar, så räknar planen som du jobbar. Lovday är ett planeringsstöd. Ditt kollektivavtal, din arbetsgivare och Försäkringskassan avgör vad som gäller för dig.</p></details>
-  <details><summary>Skollovet stämmer inte för vår skola</summary>
-    <p>Lovdatum följer kommunens grundskolor. Friskolor och studiedagar kan skilja sig. Välj <strong>Annan kommun</strong> under Skollov och ange lovveckorna själv, och lägg in studiedagar under <strong>Viktiga datum</strong>.</p></details>
+  <details><summary>Hur räknar Lovday?</summary><p>Lovday går igenom året dag för dag. Helger, röda dagar och dagar du inte jobbar är redan lediga. Sedan läggs semesterdagarna där de ger mest ledighet. Siffran på Plan är alla dagar i dina ledigheter, med de helger och röda dagar som hänger ihop med dem. Vanliga helger räknas inte. Tryck på <strong>Så räknar vi</strong> längst ned på Plan för dina egna siffror.</p></details>
+  <details><summary>Hur lägger jag in egna dagar?</summary><p>Tryck på plus på Plan eller i Kalender. Tryck sedan på dagarna, eller dra i sidled, och välj <strong>Lägg in</strong>. Dagar du valt själv ligger fast, och förslagen räknas om runt dem.</p></details>
+  <details><summary>Kan jag få fler långhelger i stället?</summary><p>Ja, med Pro. Tryck på <strong>Jämför</strong> på Plan och välj <strong>Fler långhelger</strong>.</p></details>
+  <details><summary>Stämmer det med mitt jobb?</summary><p>Under <strong>Inställningar → Arbetstid</strong> ställer du in vilka dagar du jobbar, hur aftnar räknas och om du har kortare dagar. Lovday är ett planeringsstöd. Ditt kollektivavtal, din arbetsgivare och Försäkringskassan avgör vad som gäller för dig.</p></details>
+
+  <h2>Barnen</h2>
+  <details><summary>Lovet stämmer inte för vår skola</summary><p>Lovdatum är inlagda för kommunala skolor i Göteborg, Helsingborg, Malmö, Stockholm och Uppsala. Friskolor kan ha andra datum. Gå till <strong>Barn och lov</strong> i Inställningar och välj <strong>Ange lovveckorna själv</strong>. Studiedagar lägger du in under <strong>Studiedagar</strong>, som ingår i Pro.</p></details>
+  <details><summary>Barnen bor i två hem</summary><p>Gå till <strong>Inställningar → Var barnen bor</strong> och välj <strong>Två hem</strong>. Raden syns när du har sagt att du planerar för barn. Välj hur ni turas om, så läggs ledigheten helst när barnen är hos dig. Du kan stänga av det igen utan att schemat försvinner.</p></details>
+  <details><summary>Får den andra föräldern veta något?</summary><p>Nej. Allt sparas i din telefon. Vill du berätta om ett byte delar du det själv som text.</p></details>
+
+  <h2>Lovday Pro</h2>
+  <details><summary>Vad ingår i Pro?</summary><p>Ledighet som läggs när barnen har lov, föräldradagar i planen och vad de kostar i lön, koll på dagar som brinner inne, studiedagar, fler planeringsår, fler långhelger, ledigheterna i telefonens kalender och påminnelser. För dig med två hem ingår också förslag på hur loven kan delas, byten och olika scheman per barn. Semesterplanen för ett år är gratis.</p></details>
+  <details><summary>Är Pro en prenumeration?</summary><p>Nej. Du betalar en gång och behåller det.</p></details>
+  <details><summary>Jag har köpt Pro men det syns inte</summary><p>Gå till <strong>Inställningar → Lovday Pro</strong> och tryck på <strong>Återställ köp</strong>. Du behöver vara inloggad i App Store med samma Apple-konto som när du köpte, och ha internet.</p></details>
+  <details><summary>Kan familjen använda mitt köp?</summary><p>Ja, via Familjedelning. Den andra öppnar Lovday och trycker på <strong>Återställ köp</strong>.</p></details>
+  <details><summary>Hur får jag pengarna tillbaka?</summary><p>Återbetalningar sköts av Apple. Begär den på <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Efter en återbetalning stängs Pro av.</p></details>
 
   <h2>Telefonen och dina uppgifter</h2>
-  <details><summary>Jag har fått en ny telefon</summary>
-    <p>Återskapar du den nya iPhonen från en iCloud-säkerhetskopia finns planen kvar. Annars: välj <strong>Inställningar → Säkerhetskopia → Exportera plan</strong> på den gamla telefonen, och <strong>Importera plan</strong> på den nya. Tryck sedan på <strong>Återställ köp</strong> om du har Pro. Lönen följer inte med i filen.</p></details>
-  <details><summary>Var sparas mina uppgifter?</summary>
-    <p>Bara i din telefon. Lovday har inga konton och skickar inte din plan någonstans. Läs <a href="../integritet/">integritetspolicyn</a>.</p></details>
-  <details><summary>Hur raderar jag allt?</summary>
-    <p>Välj <strong>Inställningar → Rensa allt och börja om</strong>, eller ta bort appen. Ett köpt Pro finns kvar hos Apple och kan återställas.</p></details>
-  <details><summary>Finns Lovday för Android?</summary>
-    <p>Inte än. Lovday finns för iPhone.</p></details>
-</main>
+  <details><summary>Jag har fått en ny telefon</summary><p>Har du återställt telefonen från iCloud finns planen kvar. Annars går du till <strong>Inställningar → Säkerhetskopia</strong>, väljer <strong>Exportera plan</strong> på den gamla telefonen och <strong>Importera plan</strong> på den nya. Tryck på <strong>Återställ köp</strong> om du har Pro. Lönen följer inte med i filen.</p></details>
+  <details><summary>Kan jag få appen mörk?</summary><p>Ja. Gå till <strong>Inställningar → Utseende</strong> och välj <strong>Mörkt</strong> eller <strong>Som telefonen</strong>.</p></details>
+  <details><summary>Var sparas mina uppgifter?</summary><p>I din telefon. Vad appen skickar när den letar efter rättelser eller kraschar står i <a href="../integritet/">integritetspolicyn</a>.</p></details>
+  <details><summary>Hur raderar jag allt?</summary><p>Gå till <strong>Inställningar → Om Lovday</strong> och tryck på <strong>Rensa allt och börja om</strong>, eller ta bort appen. Ett köpt Pro finns kvar hos Apple och kan återställas.</p></details>
 
-<div class="wrap">
-  <footer class="site-foot">
-    <span class="brand" aria-hidden="true">
-      <svg class="mark" focusable="false"><use href="#lovday-mark"/></svg>
-      <span class="word">Lovday</span>
-    </span>
-    <nav aria-label="Sidfot"><a href="../">Start</a><a href="../support/">Support</a><a href="../integritet/">Integritet</a></nav>
-    <p>© 2026 Lovday</p>
-  </footer>
-</div>
+  <section class="short" aria-labelledby="kontakt" style="margin-top:64px">
+    <h2 id="kontakt">Hittade du inte svaret?</h2>
+    <p>Mejla <a href="mailto:support@lovday.se">support@lovday.se</a>. Berätta vad du gjorde när problemet uppstod, och vilken iPhone och iOS-version du har. Skicka inte din lön eller uppgifter om dina barn.</p>
+  </section>
+</div></main>
+<div class="natt end"><footer class="wrap foot"><p style="margin:0">© 2026 Lovday</p><nav class="nav" aria-label="Sidfot"><a href="../support/">Hjälp</a><a href="../integritet/">Integritet</a></nav></footer></div>
 </body>
 </html>
