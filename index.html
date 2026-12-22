@@ -85,6 +85,12 @@ a{color:var(--ink)}
   background:#0A2C35; overflow:hidden; box-shadow:0 14px 34px rgba(15,76,92,.18)}
 .phone img{border-radius:31px}
 
+/* Två telefoner i hero: planen framför, kalendern bakom. */
+.duo{position:relative; width:min(400px,92vw); aspect-ratio:400/560}
+.duo .phone{position:absolute; width:62%}
+.duo .back{right:0; top:0; box-shadow:0 10px 26px rgba(15,76,92,.14)}
+.duo .front{left:0; bottom:0; box-shadow:0 22px 48px rgba(15,76,92,.26)}
+
 /* ---------- Butiksstatus ---------- */
 .stores{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; padding:0; list-style:none}
 .store{display:flex; align-items:center; gap:12px; min-height:56px;
@@ -131,6 +137,27 @@ a{color:var(--ink)}
 .sw.w{background:var(--weekend)}
 .caption{font-size:13px; line-height:20px; color:var(--muted); margin-top:16px; max-width:70ch}
 
+/* ---------- Funktioner med bilder ---------- */
+.feature{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px;
+  align-items:center; padding-block:48px}
+.feature + .feature{border-top:1px solid var(--line)}
+.feature .shots{display:flex; justify-content:center; gap:20px}
+.feature .shots .phone{width:min(270px,70vw)}
+.feature .shots.pair .phone{width:min(230px,42vw)}
+.feature.flip .shots{order:2}
+.feature h3{font-size:clamp(23px,2.8vw,28px); line-height:1.2; margin-bottom:12px}
+.feature .text > p{color:var(--muted); max-width:46ch}
+.points{margin:18px 0 0; padding:0; list-style:none; display:grid; gap:10px; max-width:46ch}
+.points li{position:relative; padding-left:22px; color:var(--text)}
+.points li::before{content:""; position:absolute; left:0; top:9px; width:10px; height:10px;
+  border-radius:3px; background:var(--accent)}
+
+/* Mindre funktioner utan bild */
+.extras{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none}
+.extras li{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:20px}
+.extras h4{margin:0 0 6px; font-size:16px; line-height:22px; color:var(--ink); font-weight:600}
+.extras p{font-size:15px; line-height:22px; color:var(--muted)}
+
 /* ---------- Funktioner ---------- */
 .split{display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr);
   gap:56px; align-items:center}
@@ -168,13 +195,18 @@ a{color:var(--ink)}
 
 /* ---------- Responsivt ---------- */
 @media (max-width:900px){
-  .hero,.split,.privacy{grid-template-columns:1fr; gap:40px}
+  .hero,.split,.privacy,.feature{grid-template-columns:1fr; gap:32px}
+  .feature.flip .shots{order:-1}
+  .feature .shots{order:-1}
+  .extras{grid-template-columns:1fr 1fr}
   .hero{padding-block:24px 48px; text-align:left}
   .split .shot-col{order:-1; justify-self:center}
   .run-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
 }
 @media (max-width:560px){
   :root{--gut:20px}
+  .extras{grid-template-columns:1fr}
+  .feature{padding-block:36px}
   .band{padding-block:48px}
   .closing,.privacy{padding:32px 22px}
   .run{padding:20px 16px}
@@ -250,12 +282,21 @@ a{color:var(--ink)}
       </div>
 
       <div class="hero-shot">
-        <div class="phone">
-          <picture>
-            <source srcset="img/plan.webp" type="image/webp">
-            <img src="img/plan.png" width="780" height="1578"
-                 alt="Lovday-appens planvy. Rubriken Din ledighet står över texten 56 dagar ledigt, med underraden Med 25 av dina 25 semesterdagar, i 6 perioder. Under den listas de planerade ledighetsperioderna.">
-          </picture>
+        <div class="duo">
+          <div class="phone back">
+            <picture>
+              <source srcset="img/kalender.webp" type="image/webp">
+              <img src="img/kalender.png" width="780" height="1688"
+                   alt="Kalendern för januari 2027 med röda dagar, appens föreslagna semesterdagar med streckad ram, egna föräldradagar 11–15 januari och prickar för barnens jullov.">
+            </picture>
+          </div>
+          <div class="phone front">
+            <picture>
+              <source srcset="img/plan.webp" type="image/webp">
+              <img src="img/plan.png" width="780" height="1688"
+                   alt="Lovdays planvy: 98 dagar ledigt med 25 semesterdagar och 20 föräldradagar i 15 perioder. Föräldradagarna ger ungefär 18 000 kr mindre i lön under 2027. Strategi: Flest lediga dagar.">
+            </picture>
+          </div>
         </div>
       </div>
     </section>
@@ -310,46 +351,96 @@ a{color:var(--ink)}
   </div>
 
   <div class="wrap">
-    <section class="band split" id="funktioner" aria-labelledby="funktioner-rubrik">
-      <div class="shot-col">
-        <div class="phone">
-          <picture>
-            <source srcset="img/kalender.webp" type="image/webp">
-            <img src="img/kalender.png" width="780" height="1578" loading="lazy"
-                 alt="Lovday-appens kalendervy för mars 2027. Röda dagar och helger är färgmarkerade och appens föreslagna semesterdagar har streckad ram.">
-          </picture>
+    <section class="band" id="funktioner" aria-labelledby="funktioner-rubrik">
+      <div class="band-head">
+        <h2 id="funktioner-rubrik">Det här gör Lovday.</h2>
+        <p>Du anger dina semesterdagar, och föräldradagar om du har barn. Lovday räknar ut var de gör
+          mest nytta och visar hela året, med lov, röda dagar och vad det kostar.</p>
+      </div>
+
+      <div class="feature">
+        <div class="shots">
+          <div class="phone">
+            <picture>
+              <source srcset="img/strategi.webp" type="image/webp">
+              <img src="img/strategi.png" width="780" height="1688" loading="lazy"
+                   alt="Arket Hur vill du vara ledig? med tre val. Flest lediga dagar: 98 dagar ledigt, 15 perioder. Flest långhelger: 13 korta ledigheter, 87 dagar totalt. Längsta ledigheten: 7 ledigheter på en vecka eller mer, 98 dagar totalt.">
+            </picture>
+          </div>
+        </div>
+        <div class="text">
+          <h3>Välj hur du vill vara ledig</h3>
+          <p>Flest lediga dagar, flest långhelger eller längre ledigheter med familjen. Du ser vad
+            varje val ger innan du väljer, och planen räknas om direkt.</p>
+          <ul class="points">
+            <li>Röda dagar och klämdagar finns redan inlagda.</li>
+            <li>Sommarsemestern läggs där du vill ha den.</li>
+            <li>Flex, tidbank och sparade semesterdagar räknas med.</li>
+          </ul>
         </div>
       </div>
-      <div>
-        <div class="band-head" style="margin-bottom:32px">
-          <h2 id="funktioner-rubrik">Hela året på en skärm.</h2>
-          <p>Du anger dina semesterdagar och föräldradagar. Lovday räknar ut var de gör mest nytta
-            för dig och barnen.</p>
+
+      <div class="feature flip">
+        <div class="text">
+          <h3>Barnens lov finns med i planen</h3>
+          <p>Sök på kommun, ort eller skola, så fylls sportlov, påsklov, höstlov och jullov i.
+            Med Pro kan Lovday lägga en hel lovvecka i planen, så att ni är lediga samtidigt.</p>
+          <ul class="points">
+            <li>Varje ledighet visar datum, antal dagar och vad den kostar.</li>
+            <li>Lovet syns i kalendern, och ledighet på lov märks ut.</li>
+            <li>Saknas lovdatum för er ort väljer du veckorna med ett tryck.</li>
+          </ul>
         </div>
-        <div class="feats">
-          <div>
-            <h3>Semester och föräldradagar ihop</h3>
-            <p>Föräldradagarna läggs bredvid semestern, så att ledigheterna blir längre. Du ser
-              vad dagarna kostar i lön och när de brinner inne.</p>
-          </div>
-          <div>
-            <h3>Barnens lov är med</h3>
-            <p>Välj barnens skola, så fylls sportlov, påsklov, höstlov och jullov i. Röda dagar
-              och klämdagar finns redan inlagda.</p>
-          </div>
-          <div>
-            <h3>Förslag du kan ändra</h3>
-            <p>Appen föreslår perioder och visar dem med streckad ram i kalendern.
-              Tryck på en dag för att planera om.</p>
-          </div>
-          <div>
-            <h3>Planera året, även i två hem <span class="tag">Kommer senare</span></h3>
-            <p>Bor barnen växelvis? Lovday ska kunna dela lov och semester rättvist mellan två hem.</p>
+        <div class="shots">
+          <div class="phone">
+            <picture>
+              <source srcset="img/period.webp" type="image/webp">
+              <img src="img/period.png" width="780" height="1688" loading="lazy"
+                   alt="Två ledighetsperioder. Ledighet i januari, 9–17 januari, 9 dagar för 5 föräldradagar, ungefär 4 500 kr mindre i lön. Sportlov, 20–28 februari, 9 dagar för 5 semesterdagar, märkt Barnen har sportlov.">
+            </picture>
           </div>
         </div>
-        <p class="fine">Föräldradagar, skollov och fler planeringsår ingår i Lovday Pro, ett engångsköp
-          utan prenumeration.</p>
       </div>
+
+      <div class="feature">
+        <div class="shots pair">
+          <div class="phone">
+            <picture>
+              <source srcset="img/markera.webp" type="image/webp">
+              <img src="img/markera.png" width="780" height="1688" loading="lazy"
+                   alt="Kalendern för mars 2027 där fem dagar markeras som föräldraledighet på halvtid. Raden nederst visar 5 dagar valda och 12,5 föräldradagar kvar.">
+            </picture>
+          </div>
+          <div class="phone">
+            <picture>
+              <source srcset="img/lon.webp" type="image/webp">
+              <img src="img/lon.png" width="780" height="1688" loading="lazy"
+                   alt="Januari med 5 föräldradagar. Vanlig lön 44 000 kr, avdrag för ledigheten minus 10 100 kr, från Försäkringskassan plus 5 600 kr. Ungefär denna månad 39 500 kr, 4 500 kr mindre än en vanlig månad, före skatt.">
+            </picture>
+          </div>
+        </div>
+        <div class="text">
+          <h3>Föräldradagar, med koll på lönen <span class="tag">Pro</span></h3>
+          <p>Föräldradagarna läggs bredvid semestern, så att ledigheterna blir längre. Du ser vad varje
+            månad blir i lön och om några dagar riskerar att brinna inne.</p>
+          <ul class="points">
+            <li>Hela dagar eller del av dag: ¾, ½, ¼ eller ⅛.</li>
+            <li>Markera en hel vecka på en gång.</li>
+            <li>Lönen stannar i telefonen.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="extras" aria-label="Fler funktioner">
+        <li><h4>Dela med jobbet</h4><p>Kopiera ledigheten som mejl, kort meddelande eller rader att klistra in i jobbets Excelmall.</p></li>
+        <li><h4>Påminnelser <span class="tag">Pro</span></h4><p>En påminnelse innan det är dags att ansöka om ledigt.</p></li>
+        <li><h4>Viktiga datum <span class="tag">Pro</span></h4><p>Studiedagar, kalas och resor som planen tar hänsyn till.</p></li>
+        <li><h4>Flera år framåt <span class="tag">Pro</span></h4><p>Planera nästa år, och se föräldradagar som behöver tas ut före 4-årsdagen.</p></li>
+        <li><h4>Din arbetsplats</h4><p>Arbetsdagar, aftnar och klämdagar som är lediga hos er.</p></li>
+        <li><h4>Två hem <span class="tag">Kommer senare</span></h4><p>Bor barnen växelvis? Lovday ska kunna dela lov och semester rättvist mellan två hem.</p></li>
+      </ul>
+      <p class="fine">Fler strategier, föräldradagar och lön, påminnelser och fler planeringsår ingår i
+        Lovday Pro, ett engångsköp utan prenumeration.</p>
     </section>
   </div>
 

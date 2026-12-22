@@ -11,8 +11,14 @@ JavaScript (årtalet i sidfoten). Sidan fungerar utan JavaScript.
 index.html          hela sidan
 integritet/         integritetspolicyn (krävs av App Store)
 support/            supportsidan med vanliga frågor (krävs av App Store)
-img/plan.png|webp   skärmbild av appens planvy
-img/kalender.*      skärmbild av appens kalendervy, mars 2027
+img/plan.*          planvyn (hero, framför kalendern)
+img/kalender.*      kalendern, januari 2027 (hero, bakom planen)
+img/strategi.*      arket Hur vill du vara ledig?
+img/period.*        två ledighetsperioder, januari och sportlov
+img/markera.*       markera flera dagar, föräldraledig halvtid
+img/lon.*           lönen en månad med föräldradagar
+                    Alla skärmbilder är 780 × 1688, tagna från appens webbversion
+                    med en exempelfamilj i Helsingborg, december 2026.
 img/appicon-1024.png, apple-touch-icon.png, icon-512.png, favicon.svg, favicon-64.png
 img/og.jpg          delningsbild 1200 × 630
 CNAME               lovday.se (läggs till när domänen är köpt och DNS pekar hit)
